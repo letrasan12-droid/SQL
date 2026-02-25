@@ -1,0 +1,25 @@
+-- Inserindo Clientes
+INSERT INTO clients (fName, lName, CPF, address) VALUES 
+('Ana', 'Silva', '12345678901', 'Rua das Flores, 123 - SP'),
+('Bruno', 'Souza', '98765432100', 'Av. Central, 456 - RJ'),
+('Carla', 'Oliveira', '55566677788', 'Alameda Santos, 900 - SP');
+
+-- Inserindo Produtos
+INSERT INTO product (pName, category, avaliação, size) VALUES 
+('Fone Bluetooth', 'Eletrônico', 4.5, NULL),
+('Camiseta Algodão', 'Vestuário', 4.8, 'G'),
+('Carrinho de Controle', 'Brinquedos', 3.9, NULL),
+('Teclado Mecânico', 'Eletrônico', 4.9, NULL);
+
+-- Inserindo Pedidos
+INSERT INTO orders (idOrderClient, orderStatus, orderDescription, shippingCost) VALUES 
+(1, 'Confirmado', 'Compra de aniversário', 15.0),
+(2, 'Em processamento', 'Urgente', 25.0),
+(3, 'Confirmado', NULL, 0.0);
+
+-- Vinculando Produtos aos Pedidos (Tabela Relacional)
+INSERT INTO productOrder (idPOproduct, idPOorder, poQuantity) VALUES 
+(1, 1, 1), -- Ana comprou 1 Fone
+(4, 1, 1), -- Ana comprou 1 Teclado
+(2, 2, 3), -- Bruno comprou 3 Camisetas
+(3, 3, 1); -- Carla comprou 1 Carrinho
